@@ -1,0 +1,193 @@
+ADMIN ROUTE POSTMAN TEST CASES
+
+Base URL: http://localhost:8000
+Authorization header for protected routes: Bearer <admin_access_token>
+Content-Type: application/json
+
+1. GET /v1/api/analytics/dashboard
+Auth: required
+Body: none
+Expected: 200 OK
+Use: admin dashboard summary cards
+
+2. GET /v1/api/notifications
+Auth: required
+Body: none
+Expected: 200 OK
+Use: list admin notifications
+
+3. PATCH /v1/api/notifications/mark-read
+Auth: required
+Body: none or empty JSON
+Expected: 200 OK
+Use: mark notifications read
+
+4. GET /v1/api/fish
+Auth: required or public depending on server rules
+Body: none
+Expected: 200 OK
+Use: list all fish
+
+5. POST /v1/api/fish
+Auth: required, admin
+Body:
+{
+  "name": "Rohu",
+  "category": "Freshwater",
+  "pricePerKg": 220,
+  "availableQty": 50,
+  "description": "Fresh stock"
+}
+Expected: 201 Created
+
+6. PUT /v1/api/fish/:id
+Auth: required, admin
+Body:
+{
+  "name": "Rohu Premium",
+  "pricePerKg": 240,
+  "availableQty": 45,
+  "description": "Updated stock"
+}
+Expected: 200 OK
+
+7. DELETE /v1/api/fish/:id
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+8. PATCH /v1/api/fish/:id/toggle-stock
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+9. GET /v1/api/upcoming-fish
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+10. POST /v1/api/upcoming-fish
+Auth: required, admin
+Body:
+{
+  "name": "Hilsa",
+  "emoji": "🐟",
+  "expectedQty": 100,
+  "pricePerKg": 500,
+  "expectedArrivalDate": "2026-04-10T00:00:00.000Z",
+  "source": "Coastal supplier",
+  "status": "pending"
+}
+Expected: 201 Created
+
+11. DELETE /v1/api/upcoming-fish/:id
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+12. POST /v1/api/upcoming-fish/:id/move-to-available
+Auth: required, admin
+Body:
+{
+  "category": "Freshwater",
+  "description": "Moved from upcoming stock",
+  "imageUrl": "https://example.com/hilsa.jpg"
+}
+Expected: 200 OK
+
+13. GET /v1/api/orders
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+14. PATCH /v1/api/orders/:id/status
+Auth: required, admin
+Body:
+{
+  "status": "Delivered"
+}
+Expected: 200 OK
+
+15. GET /v1/api/buyers
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+16. POST /v1/api/buyers
+Auth: required, admin
+Body:
+{
+  "name": "Buyer A",
+  "phone": "9876543210",
+  "businessName": "A Seafood Store"
+}
+Expected: 201 Created or 200 OK
+
+17. PATCH /v1/api/buyers/:id/toggle-status
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+18. GET /v1/api/payments
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+19. GET /v1/api/payments/summary
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+20. PATCH /v1/api/payments/:id/mark-paid
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+21. GET /v1/api/analytics/revenue?period=daily
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+22. GET /v1/api/analytics/revenue?period=weekly
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+23. GET /v1/api/analytics/top-fish
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+24. GET /v1/api/analytics/top-buyers
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+25. GET /v1/api/analytics/category-mix
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+26. GET /v1/api/settings
+Auth: required, admin
+Body: none
+Expected: 200 OK
+
+27. PUT /v1/api/settings
+Auth: required, admin
+Body:
+{
+  "name": "Admin Updated"
+}
+Expected: 200 OK
+
+28. POST /v1/api/auth/logout
+Auth: required
+Body: none
+Expected: 200 OK
+
+Expected Errors
+- No token on admin route: 401 Unauthorized
+- Non-admin token on admin route: 403 Forbidden
+- Missing resource ID: 404 Not Found
+- Bad request body: 400 Bad Request
